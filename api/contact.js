@@ -19,6 +19,21 @@ function buildHtml({ name, email, phone, message }) {
   `;
 }
 
+function normalizeFromAddress(rawFrom) {
+  const value = (rawFrom || '').trim();
+  const fallbackEmail = (process.env.CONTACT_FROM_EMAIL || 'contact@ekalavyaprima.com').trim();
+
+  if (!value) {
+    return `Ekalavya Prima <${fallbackEmail}>`;
+  }
+
+  if (value.includes('@')) {
+    return value;
+  }
+
+  return `${value} <${fallbackEmail}>`;
+}
+
 async function sendViaResend({ from, to, cc, replyTo, subject, html }) {
   const apiKey = (process.env.RESEND_API_KEY || '').trim();
   if (!apiKey) {
@@ -78,7 +93,7 @@ module.exports = async function handler(req, res) {
 
     const to = (process.env.CONTACT_TO || 'hugo.saptosadewo@ekalavyaprima.com').trim();
     const cc = (process.env.CONTACT_CC || 'elpe@ekalavyaprima.com').trim();
-    const from = (process.env.CONTACT_FROM || 'Ekalavya Prima <onboarding@resend.dev>').trim();
+    const from = normalizeFromAddress(process.env.CONTACT_FROM);
     const html = buildHtml({ name, email, phone, message });
 
     await sendViaResend({
