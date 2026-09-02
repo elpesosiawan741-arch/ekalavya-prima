@@ -22,7 +22,7 @@ Submissions are sent via `/api/contact` (Vercel serverless) using the [Resend](h
 | Variable | Value |
 |----------|-------|
 | `RESEND_API_KEY` | Your Resend API key |
-| `CONTACT_FROM` | `Ekalavya Prima <contact@ekalavyaprima.com>` |
+| `CONTACT_FROM` | `Ekalavya Prima <info@ekalavyaprima.com>` |
 | `CONTACT_TO` | `hugo.saptosadewo@ekalavyaprima.com` |
 | `CONTACT_CC` | `elpe@ekalavyaprima.com` |
 

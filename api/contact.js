@@ -21,7 +21,7 @@ function buildHtml({ name, email, phone, message }) {
 
 function normalizeFromAddress(rawFrom) {
   const value = (rawFrom || '').trim();
-  const fallbackEmail = (process.env.CONTACT_FROM_EMAIL || 'contact@ekalavyaprima.com').trim();
+  const fallbackEmail = (process.env.CONTACT_FROM_EMAIL || 'info@ekalavyaprima.com').trim();
 
   if (!value) {
     return `Ekalavya Prima <${fallbackEmail}>`;
