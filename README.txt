@@ -18,7 +18,7 @@ LOCAL PREVIEW
 Open index.html in a desktop browser. For best behavior, serve the folder with any static HTTP server.
 
 CONTACT FORM
-The prototype uses FormSubmit and routes submissions to hugo.saptosadewo@ekalavyaprima.com, with a CC copy to elpe@ekalavyaprima.com. The first live submission normally requires one-time activation/confirmation from the destination inbox. No email password or credential is embedded in the website.
+The contact form posts to a Vercel serverless function at /api/contact, which sends email via Resend to hugo.saptosadewo@ekalavyaprima.com with a CC to elpe@ekalavyaprima.com. Set RESEND_API_KEY and related env vars in Vercel (see .env.example). No mailto links or third-party form redirects are used.
 
 CLOUDFLARE PAGES
 This folder can be uploaded as a static site. The build command can be left blank and the output directory is the project root. Point ekalavyaprima.com to the deployed Pages project after review.
