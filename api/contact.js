@@ -10,20 +10,27 @@ function escapeHtml(value) {
 }
 
 function getSmtpConfig() {
-  const host = process.env.SMTP_HOST;
-  const user = process.env.SMTP_USER;
-  const pass = process.env.SMTP_PASS;
-  const port = Number(process.env.SMTP_PORT || 465);
+  const host = (process.env.SMTP_HOST || '').trim();
+  const user = (process.env.SMTP_USER || '').trim();
+  const pass = (process.env.SMTP_PASS || '').trim();
+  const port = Number((process.env.SMTP_PORT || '465').trim());
 
   if (!host || !user || !pass) {
     return null;
   }
 
+  const secure = process.env.SMTP_SECURE === 'true' || port === 465;
+
   return {
     host,
     port,
-    secure: port === 465,
+    secure,
     auth: { user, pass },
+    connectionTimeout: 15000,
+    greetingTimeout: 15000,
+    socketTimeout: 20000,
+    tls: { minVersion: 'TLSv1.2' },
+    ...(port === 587 ? { requireTLS: true } : {}),
   };
 }
 
@@ -61,9 +68,9 @@ module.exports = async function handler(req, res) {
       return res.status(400).json({ error: 'Please enter a valid email address.' });
     }
 
-    const to = process.env.CONTACT_TO || 'hugo.saptosadewo@ekalavyaprima.com';
-    const cc = process.env.CONTACT_CC || 'elpe@ekalavyaprima.com';
-    const from = process.env.CONTACT_FROM || `Ekalavya Prima <${smtp.auth.user}>`;
+    const to = (process.env.CONTACT_TO || 'hugo.saptosadewo@ekalavyaprima.com').trim();
+    const cc = (process.env.CONTACT_CC || 'elpe@ekalavyaprima.com').trim();
+    const from = (process.env.CONTACT_FROM || `Ekalavya Prima <${smtp.auth.user}>`).trim();
 
     const html = `
       <h2>New Website Inquiry — Ekalavya Prima</h2>
@@ -78,8 +85,7 @@ module.exports = async function handler(req, res) {
     const transporter = nodemailer.createTransport(smtp);
     await transporter.sendMail({
       from,
-      to,
-      cc,
+      to: [to, cc],
       replyTo: email,
       subject: 'New Website Inquiry — Ekalavya Prima',
       html,
