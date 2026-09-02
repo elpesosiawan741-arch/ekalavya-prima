@@ -28,9 +28,24 @@ Submissions are sent via `/api/contact` (Vercel serverless) using the [Resend](h
 
 5. Redeploy the project
 
-### Testing before domain verification
+### Avoid spam folder (important)
 
-Use `CONTACT_FROM=Ekalavya Prima <onboarding@resend.dev>` — Resend only allows sending to your own verified email until the domain is verified.
+Resend sets up **SPF** and **DKIM** when you verify the domain, but **DMARC is not added automatically**. Missing DMARC is a common reason contact-form emails land in spam.
+
+**Add this DNS record in Hostinger** (Domains → ekalavyaprima.com → DNS):
+
+| Type | Name | Value |
+|------|------|-------|
+| TXT | `_dmarc` | `v=DMARC1; p=none; rua=mailto:info@ekalavyaprima.com` |
+
+Wait 15–30 minutes, then check authentication at [dns.email](https://dns.email) or in the Resend dashboard.
+
+**Also do this once:**
+1. Open a test email in spam and click **Not spam** / **Report as safe**
+2. Add `info@ekalavyaprima.com` to contacts in Gmail/Outlook
+3. Confirm all Resend DNS records in Hostinger match exactly what Resend shows (no old/conflicting SPF records)
+
+After a few days of clean sending, reputation usually improves and inbox placement gets better.
 
 ## Local preview
 

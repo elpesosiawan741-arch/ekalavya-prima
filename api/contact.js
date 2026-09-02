@@ -7,16 +7,81 @@ function escapeHtml(value) {
     .replace(/'/g, '&#39;');
 }
 
+const COMPANY = {
+  name: 'PT Ekalavya Prima',
+  address: 'Jl. Utan Kayu Raya No.66A, RT.13, Utan Kayu Utara, Kec. Matraman, Kota Jakarta Timur, DKI Jakarta 13120',
+  website: 'https://www.ekalavyaprima.com',
+};
+
+function buildText({ name, email, phone, message }) {
+  return [
+    'New website inquiry — Ekalavya Prima',
+    '',
+    `Name / Company: ${name}`,
+    `Email: ${email}`,
+    `Phone: ${phone}`,
+    '',
+    'Message:',
+    message,
+    '',
+    '---',
+    'This message was sent from the contact form at ekalavyaprima.com.',
+    'Reply directly to the sender using the email address above.',
+    '',
+    COMPANY.name,
+    COMPANY.address,
+    COMPANY.website,
+  ].join('\n');
+}
+
 function buildHtml({ name, email, phone, message }) {
-  return `
-    <h2>New Website Inquiry — Ekalavya Prima</h2>
-    <table cellpadding="8" cellspacing="0" style="border-collapse:collapse">
-      <tr><td><strong>Name / Company</strong></td><td>${escapeHtml(name)}</td></tr>
-      <tr><td><strong>Email</strong></td><td>${escapeHtml(email)}</td></tr>
-      <tr><td><strong>Phone</strong></td><td>${escapeHtml(phone)}</td></tr>
-      <tr><td><strong>Message</strong></td><td>${escapeHtml(message).replace(/\n/g, '<br>')}</td></tr>
-    </table>
-  `;
+  return `<!DOCTYPE html>
+<html lang="en">
+<body style="margin:0;padding:0;background:#f5f4f6;font-family:Arial,sans-serif;color:#1d1d22">
+  <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#f5f4f6;padding:24px 12px">
+    <tr>
+      <td align="center">
+        <table role="presentation" width="600" cellpadding="0" cellspacing="0" style="max-width:600px;background:#ffffff;border:1px solid #e5e3e8;border-radius:12px;overflow:hidden">
+          <tr>
+            <td style="padding:28px 32px;background:#2A166F;color:#ffffff">
+              <p style="margin:0 0 8px;font-size:12px;letter-spacing:.12em;text-transform:uppercase;opacity:.85">Website Contact Form</p>
+              <h1 style="margin:0;font-size:22px;line-height:1.3;font-weight:700">New inquiry from ${escapeHtml(name)}</h1>
+            </td>
+          </tr>
+          <tr>
+            <td style="padding:28px 32px">
+              <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="border-collapse:collapse">
+                <tr>
+                  <td style="padding:10px 0;border-bottom:1px solid #eceaf0;width:160px;font-size:13px;color:#666672">Name / Company</td>
+                  <td style="padding:10px 0;border-bottom:1px solid #eceaf0;font-size:15px">${escapeHtml(name)}</td>
+                </tr>
+                <tr>
+                  <td style="padding:10px 0;border-bottom:1px solid #eceaf0;font-size:13px;color:#666672">Email</td>
+                  <td style="padding:10px 0;border-bottom:1px solid #eceaf0;font-size:15px"><a href="mailto:${escapeHtml(email)}" style="color:#2A166F">${escapeHtml(email)}</a></td>
+                </tr>
+                <tr>
+                  <td style="padding:10px 0;border-bottom:1px solid #eceaf0;font-size:13px;color:#666672">Phone</td>
+                  <td style="padding:10px 0;border-bottom:1px solid #eceaf0;font-size:15px">${escapeHtml(phone)}</td>
+                </tr>
+                <tr>
+                  <td style="padding:16px 0 8px;font-size:13px;color:#666672;vertical-align:top">Message</td>
+                  <td style="padding:16px 0 8px;font-size:15px;line-height:1.6">${escapeHtml(message).replace(/\n/g, '<br>')}</td>
+                </tr>
+              </table>
+            </td>
+          </tr>
+          <tr>
+            <td style="padding:20px 32px 28px;background:#fafafa;border-top:1px solid #eceaf0;font-size:12px;line-height:1.7;color:#666672">
+              <p style="margin:0 0 8px">This message was sent from the contact form at <a href="${COMPANY.website}" style="color:#2A166F">${COMPANY.website.replace('https://', '')}</a>. Reply directly to the sender using the email address above.</p>
+              <p style="margin:0"><strong>${COMPANY.name}</strong><br>${COMPANY.address}</p>
+            </td>
+          </tr>
+        </table>
+      </td>
+    </tr>
+  </table>
+</body>
+</html>`;
 }
 
 function normalizeFromAddress(rawFrom) {
@@ -34,7 +99,7 @@ function normalizeFromAddress(rawFrom) {
   return `${value} <${fallbackEmail}>`;
 }
 
-async function sendViaResend({ from, to, cc, replyTo, subject, html }) {
+async function sendViaResend({ from, to, cc, replyTo, subject, html, text }) {
   const apiKey = (process.env.RESEND_API_KEY || '').trim();
   if (!apiKey) {
     throw new Error('RESEND_API_KEY is not configured');
@@ -53,6 +118,8 @@ async function sendViaResend({ from, to, cc, replyTo, subject, html }) {
       reply_to: replyTo,
       subject,
       html,
+      text,
+      tags: [{ name: 'category', value: 'contact-form' }],
     }),
   });
 
@@ -94,15 +161,17 @@ module.exports = async function handler(req, res) {
     const to = (process.env.CONTACT_TO || 'hugo.saptosadewo@ekalavyaprima.com').trim();
     const cc = (process.env.CONTACT_CC || 'elpe@ekalavyaprima.com').trim();
     const from = normalizeFromAddress(process.env.CONTACT_FROM);
-    const html = buildHtml({ name, email, phone, message });
+    const payload = { name: name.trim(), email: email.trim(), phone: phone.trim(), message: message.trim() };
+    const subject = `Website inquiry from ${payload.name} — Ekalavya Prima`;
 
     await sendViaResend({
       from,
       to,
       cc,
-      replyTo: email,
-      subject: 'New Website Inquiry — Ekalavya Prima',
-      html,
+      replyTo: payload.email,
+      subject,
+      html: buildHtml(payload),
+      text: buildText(payload),
     });
 
     return res.status(200).json({ ok: true });
