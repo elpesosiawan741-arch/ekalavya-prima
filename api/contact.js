@@ -1,3 +1,5 @@
+const nodemailer = require('nodemailer');
+
 function escapeHtml(value) {
   return String(value)
     .replace(/&/g, '&amp;')
@@ -5,6 +7,24 @@ function escapeHtml(value) {
     .replace(/>/g, '&gt;')
     .replace(/"/g, '&quot;')
     .replace(/'/g, '&#39;');
+}
+
+function getSmtpConfig() {
+  const host = process.env.SMTP_HOST;
+  const user = process.env.SMTP_USER;
+  const pass = process.env.SMTP_PASS;
+  const port = Number(process.env.SMTP_PORT || 465);
+
+  if (!host || !user || !pass) {
+    return null;
+  }
+
+  return {
+    host,
+    port,
+    secure: port === 465,
+    auth: { user, pass },
+  };
 }
 
 module.exports = async function handler(req, res) {
@@ -19,9 +39,11 @@ module.exports = async function handler(req, res) {
   }
 
   try {
-    const apiKey = process.env.RESEND_API_KEY;
-    if (!apiKey) {
-      return res.status(500).json({ error: 'Email service is not configured.' });
+    const smtp = getSmtpConfig();
+    if (!smtp) {
+      return res.status(500).json({
+        error: 'Unable to send message right now. Please email hugo.saptosadewo@ekalavyaprima.com directly.',
+      });
     }
 
     const body = typeof req.body === 'string' ? JSON.parse(req.body) : req.body;
@@ -41,7 +63,7 @@ module.exports = async function handler(req, res) {
 
     const to = process.env.CONTACT_TO || 'hugo.saptosadewo@ekalavyaprima.com';
     const cc = process.env.CONTACT_CC || 'elpe@ekalavyaprima.com';
-    const from = process.env.CONTACT_FROM || 'Ekalavya Prima <onboarding@resend.dev>';
+    const from = process.env.CONTACT_FROM || `Ekalavya Prima <${smtp.auth.user}>`;
 
     const html = `
       <h2>New Website Inquiry — Ekalavya Prima</h2>
@@ -53,32 +75,21 @@ module.exports = async function handler(req, res) {
       </table>
     `;
 
-    const response = await fetch('https://api.resend.com/emails', {
-      method: 'POST',
-      headers: {
-        Authorization: `Bearer ${apiKey}`,
-        'Content-Type': 'application/json',
-      },
-      body: JSON.stringify({
-        from,
-        to: [to],
-        cc: [cc],
-        reply_to: email,
-        subject: 'New Website Inquiry — Ekalavya Prima',
-        html,
-      }),
+    const transporter = nodemailer.createTransport(smtp);
+    await transporter.sendMail({
+      from,
+      to,
+      cc,
+      replyTo: email,
+      subject: 'New Website Inquiry — Ekalavya Prima',
+      html,
     });
-
-    const result = await response.json().catch(() => ({}));
-
-    if (!response.ok) {
-      console.error('Resend error:', result);
-      return res.status(502).json({ error: 'Failed to send message. Please try again later.' });
-    }
 
     return res.status(200).json({ ok: true });
   } catch (err) {
     console.error('Contact API error:', err);
-    return res.status(500).json({ error: 'Something went wrong. Please try again later.' });
+    return res.status(500).json({
+      error: 'Failed to send message. Please try again later or email hugo.saptosadewo@ekalavyaprima.com directly.',
+    });
   }
 };
