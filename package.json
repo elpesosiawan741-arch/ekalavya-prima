@@ -5,8 +5,5 @@
   "scripts": {
     "dev": "vercel dev",
     "start": "npx serve ."
-  },
-  "dependencies": {
-    "nodemailer": "^7.0.6"
   }
 }

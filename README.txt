@@ -18,7 +18,7 @@ LOCAL PREVIEW
 Open index.html in a desktop browser. For best behavior, serve the folder with any static HTTP server.
 
 CONTACT FORM
-The contact form posts to a Vercel serverless function at /api/contact, which sends email via Hostinger SMTP to hugo.saptosadewo@ekalavyaprima.com with a CC to elpe@ekalavyaprima.com. Set SMTP_HOST, SMTP_USER, SMTP_PASS and related env vars in Vercel (see .env.example).
+The contact form posts to /api/contact (Vercel serverless), which sends email via Resend API to hugo.saptosadewo@ekalavyaprima.com with CC to elpe@ekalavyaprima.com. Set RESEND_API_KEY and CONTACT_FROM in Vercel (see .env.example). Hostinger SMTP does not work from Vercel.
 
 CLOUDFLARE PAGES
 This folder can be uploaded as a static site. The build command can be left blank and the output directory is the project root. Point ekalavyaprima.com to the deployed Pages project after review.

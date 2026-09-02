@@ -2,31 +2,35 @@
 
 Desktop website for **Ekalavya Prima** — people and organization solutions.
 
-**Building People. Strengthening Organizations.**
+## Contact form
 
-## Contact form (serverless)
+Submissions are sent via `/api/contact` (Vercel serverless) using the [Resend](https://resend.com) email API.
 
-Submissions are sent via a Vercel serverless function at `/api/contact` using **Hostinger SMTP**.
+**Why Resend?** Hostinger SMTP is blocked from Vercel's cloud servers, so SMTP cannot send reliably from this setup.
 
 **Recipients:**
-- `hugo.saptosadewo@ekalavyaprima.com` (primary)
+- `hugo.saptosadewo@ekalavyaprima.com`
 - `elpe@ekalavyaprima.com` (CC)
 
-### Vercel environment variables
+### Setup (one time)
 
-Add these in **Vercel → Project → Settings → Environment Variables**, then redeploy:
+1. Create a free account at [resend.com](https://resend.com)
+2. Add and verify domain `ekalavyaprima.com` (add DNS records in Hostinger)
+3. Create an API key
+4. In **Vercel → Project → Settings → Environment Variables**, add:
 
-| Variable | Example value |
-|----------|---------------|
-| `SMTP_HOST` | `smtp.hostinger.com` |
-| `SMTP_PORT` | `465` |
-| `SMTP_USER` | `hugo.saptosadewo@ekalavyaprima.com` |
-| `SMTP_PASS` | Your Hostinger email password |
-| `CONTACT_FROM` | `Ekalavya Prima <hugo.saptosadewo@ekalavyaprima.com>` |
+| Variable | Value |
+|----------|-------|
+| `RESEND_API_KEY` | Your Resend API key |
+| `CONTACT_FROM` | `Ekalavya Prima <contact@ekalavyaprima.com>` |
 | `CONTACT_TO` | `hugo.saptosadewo@ekalavyaprima.com` |
 | `CONTACT_CC` | `elpe@ekalavyaprima.com` |
 
-Copy `.env.example` for reference. Use an email account that exists in your Hostinger panel.
+5. Redeploy the project
+
+### Testing before domain verification
+
+Use `CONTACT_FROM=Ekalavya Prima <onboarding@resend.dev>` — Resend only allows sending to your own verified email until the domain is verified.
 
 ## Local preview
 
