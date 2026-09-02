@@ -25,4 +25,4 @@ Then open [http://localhost:3000](http://localhost:3000).
 
 This is a static site. Deploy to Vercel, Cloudflare Pages, or any static host with the project root as the output directory. No build step is required.
 
-The contact form uses [FormSubmit](https://formsubmit.co) and routes submissions to `hugo.saptosadewo@ekalavyaprima.com`.
+The contact form uses [FormSubmit](https://formsubmit.co) and routes submissions to `hugo.saptosadewo@ekalavyaprima.com`, with a CC copy to `elpe@ekalavyaprima.com`. The first live submission requires one-time activation from Hugo's inbox.
