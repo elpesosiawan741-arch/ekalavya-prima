@@ -19,6 +19,34 @@ document.querySelector('.lightbox-close')?.addEventListener('click',closeLightbo
 document.querySelector('.lightbox')?.addEventListener('click',e=>{if(e.target.classList.contains('lightbox')) closeLightbox()});
 document.addEventListener('keydown',e=>{if(e.key==='Escape') closeLightbox()});
 
+// Home hero: pointing at a need lights its ring on the target and shoots the arrow again.
+const arrow=document.querySelector('.hero .arrow');
+const rings=document.querySelector('.hero .rings');
+const calmMotion=window.matchMedia('(prefers-reduced-motion:reduce)');
+document.querySelectorAll('.hero-needs a').forEach(need=>{
+  const ring=document.querySelector(`.hero .ring-${need.dataset.ring}`);
+  const aim=()=>{
+    if(ring.classList.contains('is-active')) return;
+    ring.classList.add('is-active');
+    if(calmMotion.matches) return;
+    arrow.getAnimations().forEach(a=>a.cancel());
+    rings.getAnimations().forEach(a=>a.cancel());
+    arrow.animate([
+      {transform:'translateX(0)',easing:'ease-out'},
+      {transform:'translateX(-90px)',offset:.6,easing:'ease-in'},
+      {transform:'translateX(0)'}
+    ],{duration:420});
+    rings.animate([{transform:'scale(1)'},{transform:'scale(1.025)'},{transform:'scale(1)'}],{duration:260,delay:400,easing:'ease-out'});
+  };
+  const rest=()=>{
+    if(!need.matches(':hover,:focus-visible')) ring.classList.remove('is-active');
+  };
+  need.addEventListener('pointerenter',aim);
+  need.addEventListener('focus',aim);
+  need.addEventListener('pointerleave',rest);
+  need.addEventListener('blur',rest);
+});
+
 const form=document.querySelector('#contact-form');
 const status=document.querySelector('.form-status');
 if(new URLSearchParams(window.location.search).get('submitted')==='1'&&status){

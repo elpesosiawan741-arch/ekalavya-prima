@@ -22,17 +22,56 @@
   </header>
   <main>
     <section class="hero">
-      <div class="container hero-grid">
-        <div>
+      <div class="container hero-main">
+        <div class="hero-text">
           <div class="eyebrow">People &amp; Organization Solutions</div>
-          <h1>Building People.<br><span>Strengthening Organizations.</span></h1>
-          <p class="hero-copy">Ekalavya Prima is a people and organization solutions company helping businesses develop talent, strengthen capabilities, and build future-ready workforces.</p>
+          <h1>Building People.<br>Strengthening Organizations.</h1>
+          <p class="hero-copy">Ekalavya Prima helps businesses develop talent, strengthen capabilities, and build future-ready workforces.</p>
           <div class="hero-actions">
-            <a class="btn btn-primary" href="solutions.html">Explore Our Solutions</a>
-            <a class="btn btn-secondary" href="contact.html">Contact Us</a>
+            <a class="btn btn-light" href="solutions.html">Explore Our Solutions</a>
+            <a class="btn btn-ghost" href="contact.html">Contact Us</a>
           </div>
         </div>
-        <div class="abstract-stage" aria-hidden="true"><div class="abstract-line"></div><div class="abstract-dot"></div></div>
+        <!-- The arrow comes from the Ekalavya logo. Each ring stands for one of the four services. -->
+        <svg class="hero-target" viewBox="-430 -360 790 720" aria-hidden="true" focusable="false">
+          <g class="rings">
+            <circle class="ring ring-1" r="318"/>
+            <circle class="ring ring-2" r="250"/>
+            <circle class="ring ring-3" r="182"/>
+            <circle class="ring ring-4" r="114"/>
+            <circle class="bullseye" r="66"/>
+          </g>
+          <g transform="rotate(-18)">
+            <g class="arrow">
+              <path class="arrow-shaft" d="M-404 0H-60"/>
+              <path class="arrow-feather" d="M-424 0l-22-26h62l26 26-26 26h-62z"/>
+              <path class="arrow-head" d="M0 0L-84-36Q-62 0-84 36z"/>
+            </g>
+          </g>
+        </svg>
+      </div>
+      <div class="hero-needs">
+        <div class="container">
+          <h2 id="needs-title">What does your organization need?</h2>
+          <ul aria-labelledby="needs-title">
+            <li><a href="solutions.html#consulting" data-ring="1">
+              <strong>Clearer structure, roles, and HR systems</strong>
+              <span>HR &amp; Organization Consulting →</span>
+            </a></li>
+            <li><a href="solutions.html#training" data-ring="2">
+              <strong>People who lead, serve, and sell better</strong>
+              <span>Training &amp; People Development →</span>
+            </a></li>
+            <li><a href="solutions.html#talent" data-ring="3">
+              <strong>The right person in each role</strong>
+              <span>Talent &amp; Competency Solutions →</span>
+            </a></li>
+            <li><a href="solutions.html#workforce" data-ring="4">
+              <strong>Talent that is ready for work</strong>
+              <span>Workforce Development &amp; Placement →</span>
+            </a></li>
+          </ul>
+        </div>
       </div>
     </section>
     <section class="section section-soft">
