@@ -25,7 +25,7 @@ Submissions are sent via `/api/contact` (Vercel serverless) using the [Resend](h
 **Why Resend?** Hostinger SMTP is blocked from Vercel's cloud servers, so SMTP cannot send reliably from this setup.
 
 **Recipients:**
-- `info@ekalavyaprima.com`
+- `hugo.saptosadewo@ekalavyaprima.com`
 - `elpe@ekalavyaprima.com` (CC)
 
 ### Setup (one time)
@@ -39,7 +39,7 @@ Submissions are sent via `/api/contact` (Vercel serverless) using the [Resend](h
 |----------|-------|
 | `RESEND_API_KEY` | Your Resend API key |
 | `CONTACT_FROM` | `Ekalavya Prima <info@ekalavyaprima.com>` |
-| `CONTACT_TO` | `info@ekalavyaprima.com` |
+| `CONTACT_TO` | `hugo.saptosadewo@ekalavyaprima.com` |
 | `CONTACT_CC` | `elpe@ekalavyaprima.com` |
 
 5. Redeploy the project

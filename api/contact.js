@@ -158,7 +158,7 @@ module.exports = async function handler(req, res) {
       return res.status(400).json({ error: 'Please enter a valid email address.' });
     }
 
-    const to = (process.env.CONTACT_TO || 'info@ekalavyaprima.com').trim();
+    const to = (process.env.CONTACT_TO || 'hugo.saptosadewo@ekalavyaprima.com').trim();
     const cc = (process.env.CONTACT_CC || 'elpe@ekalavyaprima.com').trim();
     const from = normalizeFromAddress(process.env.CONTACT_FROM);
     const payload = { name: name.trim(), email: email.trim(), phone: phone.trim(), message: message.trim() };
@@ -178,7 +178,7 @@ module.exports = async function handler(req, res) {
   } catch (err) {
     console.error('Contact API error:', err);
     return res.status(500).json({
-      error: 'Failed to send message. Please try again later or email info@ekalavyaprima.com directly.',
+      error: 'Failed to send message. Please try again later or email hugo.saptosadewo@ekalavyaprima.com directly.',
     });
   }
 };
