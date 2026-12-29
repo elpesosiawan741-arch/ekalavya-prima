@@ -8,5 +8,27 @@
     "api/contact.js": {
       "maxDuration": 30
     }
-  }
+  },
+  "redirects": [
+    {
+      "source": "/opportunities",
+      "destination": "/programs#careers",
+      "permanent": true
+    },
+    {
+      "source": "/opportunities.html",
+      "destination": "/programs#careers",
+      "permanent": true
+    },
+    {
+      "source": "/experience",
+      "destination": "/about#clients",
+      "permanent": true
+    },
+    {
+      "source": "/experience.html",
+      "destination": "/about#clients",
+      "permanent": true
+    }
+  ]
 }

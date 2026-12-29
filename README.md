@@ -1,6 +1,18 @@
 # Ekalavya Prima
 
-Desktop website for **Ekalavya Prima** — people and organization solutions.
+Website for **Ekalavya Prima** — people and organization solutions.
+
+## Pages
+
+| Page | File |
+|------|------|
+| Home | `index.html` |
+| Solutions (main services) | `solutions.html` |
+| Programs & Careers | `programs.html` |
+| About (with clients) | `about.html` |
+| Contact (the only page with the form) | `contact.html` |
+
+`thank-you.html` is shown after the form is sent. The old `/opportunities` and `/experience` addresses redirect in `vercel.json`.
 
 ## Contact form
 
