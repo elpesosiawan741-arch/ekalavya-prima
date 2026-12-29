@@ -12,6 +12,8 @@ Website for **Ekalavya Prima** — people and organization solutions.
 | About (with clients) | `about.html` |
 | Contact (the only page with the form) | `contact.html` |
 
+The Home page opens with a scroll animation of one person going from beginner to expert. Its text and drawings are in `index.html`; `journey.css` and `journey.js` move it.
+
 `thank-you.html` is shown after the form is sent. The old `/opportunities` and `/experience` addresses redirect in `vercel.json`.
 
 ## Contact form

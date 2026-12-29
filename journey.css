@@ -1,0 +1,65 @@
+/*
+ * Home page journey: one person goes from no training to expert.
+ * Without JavaScript, or with "reduce motion" on, the five steps stack as ordinary sections.
+ * journey.js adds .jr-live, which pins the stage and moves everything with the scroll position.
+ */
+.jr{--jr-top:87px;position:relative}
+.jr-step{background:var(--c);padding:56px max(5vw,20px) 0;overflow:hidden;border-bottom:44px solid var(--g)}
+.jr-say{max-width:500px}
+.jr-say h1{font-size:clamp(34px,4.1vw,58px)}
+.jr-say h2{font-size:clamp(30px,3.7vw,52px)}
+.jr-say h1,.jr-say h2{line-height:1.08;text-wrap:balance}
+.jr-say p{margin-top:18px;max-width:42ch;font-size:19px;line-height:1.6;color:#33303d}
+.jr-say .hero-actions{margin-top:26px}
+.jr-say .btn-secondary{background:#fff}.jr-say .btn-secondary:hover{background:#f0edf9}
+.jr-light .jr-say{color:#fff}.jr-light .jr-say p{color:rgba(255,255,255,.86)}
+.jr-scene{display:block;width:min(100%,720px);margin:24px auto -10px;overflow:visible}
+.jr-scene text{font-family:'Inter',Arial,sans-serif}
+.jr-ground,.jr-walker,.jr-rail{display:none}
+
+.jr-live .jr-track{height:640vh;height:640svh}
+.jr-live .jr-stage{position:sticky;top:var(--jr-top);height:calc(100vh - var(--jr-top));height:calc(100svh - var(--jr-top));overflow:hidden;contain:paint}
+.jr-live .jr-step{padding:0;border:0;background:none;overflow:visible}
+.jr-live .jr-say{position:absolute;z-index:5;left:max(48px,calc(50vw - 620px));top:clamp(28px,11svh,120px);width:min(500px,38vw);opacity:0;visibility:hidden;transform:translateY(18px);transition:opacity .25s,transform .35s,visibility 0s .35s}
+.jr-live .on .jr-say{opacity:1;visibility:visible;transform:none;transition:opacity .4s,transform .5s}
+.jr-live .jr-scene{position:absolute;left:0;top:0;z-index:2;margin:0;max-width:none;width:calc(1000px*var(--s));height:calc(612px*var(--s));will-change:transform}
+.jr-live .jr-ground{display:block;position:absolute;inset:0;z-index:1;width:100%;height:100%}
+.jr-live .jr-walker{display:block;position:absolute;left:0;top:0;z-index:3;max-width:none;width:calc(400px*var(--s));height:calc(400px*var(--s));overflow:visible;pointer-events:none;will-change:transform}
+
+.jr-leg,.jr-arm{fill:none;stroke-linecap:round;stroke-linejoin:round;transition:stroke .35s}
+.jr-leg{stroke:var(--leg);stroke-width:25}
+.jr-arm{stroke:var(--arm);stroke-width:20}
+.jr-top{fill:var(--top);transition:fill .35s}
+.jr-hand{fill:#c98a5e}
+.jr-shoe{fill:#17131f}
+.jr-o{opacity:0;transition:opacity .35s}.jr-o.in{opacity:1}
+.jr-tangle{fill:none;stroke:var(--red);stroke-width:6;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:1 1}
+
+.jr-live [data-at]{opacity:0;transform:translateY(14px);transition:opacity .3s,transform .4s cubic-bezier(.2,.8,.2,1)}
+.jr-live [data-at].in{opacity:1;transform:none}
+.jr-live .jr-pop[data-at]{transform:scale(.4);transform-box:fill-box;transform-origin:center;transition:opacity .15s,transform .4s cubic-bezier(.3,1.7,.5,1)}
+.jr-live .jr-bar[data-at]{transform:scaleX(0);transform-box:fill-box;transform-origin:left;transition:opacity .1s,transform .6s cubic-bezier(.2,.8,.2,1)}
+.jr-live .jr-pop.in,.jr-live .jr-bar.in{transform:none}
+/* While stacked, show the end state of each scene. */
+.jr:not(.jr-live) [data-to]{display:none}
+
+.jr-live .jr-rail{display:flex;position:absolute;z-index:6;left:50%;bottom:16px;transform:translateX(-50%);align-items:center;padding:0 8px;border-radius:99px;background:#fff;box-shadow:0 4px 18px rgba(23,19,31,.16)}
+.jr-rail button,.jr-rail a{display:flex;align-items:center;gap:9px;min-height:46px;padding:0 13px;border:0;background:none;font:600 14px 'Inter',Arial,sans-serif;color:#5b5766;cursor:pointer;white-space:nowrap}
+.jr-rail a{color:var(--indigo);border-left:1px solid var(--line);margin-left:4px}
+.jr-rail i{flex:none;width:13px;height:13px;border:2px solid #aaa5b8;border-radius:50%}
+.jr-rail .done i{background:var(--red);border-color:var(--red)}
+.jr-rail .now{color:var(--indigo)}
+.jr-rail .now i{width:17px;height:17px;border:4px solid var(--red)}
+#solutions{scroll-margin-top:86px}
+
+@media (max-width:860px){
+  .jr{--jr-top:69px}
+  .jr-say p{margin-top:10px;font-size:16px;line-height:1.5}
+  .jr-say .hero-actions{margin-top:16px;gap:10px}
+  .jr-say .btn{min-height:44px;padding:0 15px}
+  .jr-live .jr-say{left:20px;right:20px;top:22px;width:auto;max-width:560px}
+  .jr-rail button{padding:0 11px}
+  .jr-rail button:not(.now) span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+  #solutions{scroll-margin-top:68px}
+}
+@media (max-width:860px) and (max-height:640px){.jr-say h1,.jr-say h2{font-size:27px}}
