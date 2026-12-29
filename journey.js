@@ -13,7 +13,7 @@
   // How the person looks and stands in each stage. Angles are in degrees, 0 is straight down.
   const looks=[
     {arm:'#7b768b',top:'#8a8599',leg:'#4b4860',lean:9,head:13,near:[24,142],far:[-4,4]},   // scratching the head
-    {arm:'#7b768b',top:'#8a8599',leg:'#4b4860',lean:3,head:2,near:[4,10],far:[-4,2]},      // being measured
+    {arm:'#7b768b',top:'#8a8599',leg:'#4b4860',lean:3,head:2,near:[30,84],far:[24,70],legs:[[86,82],[80,84]]}, // sitting in an interview
     {arm:'#e2deef',top:'#ffffff',leg:'#8f7fdb',lean:0,head:-4,near:[14,74],far:[150,172]}, // hand up, with a notebook
     {arm:'#ece6ea',top:'#ffffff',leg:'#35314a',lean:0,head:-2,near:[62,104],far:[-10,6]},  // moving a task card
     {arm:'#3f2a8c',top:'#2A166F',leg:'#1f1057',lean:-2,head:-4,near:[50,96],far:[-24,28]}  // explaining to others
@@ -25,7 +25,7 @@
   const hex=(s,name)=>s.style.getPropertyValue(name).match(/[\da-f]{2}/gi).map(h=>parseInt(h,16));
   const skies=steps.map(s=>hex(s,'--c')), grounds=steps.map(s=>hex(s,'--g'));
   const walker=one('.jr-walker'), me=one('.jr-me'), body=one('.jr-body'), head=one('.jr-head'), tangle=one('.jr-tangle');
-  const legs=all('.jr-leg'), shoes=all('.jr-shoe'), far=one('.jr-far'), near=one('.jr-near'), slide=one('.jr-slide');
+  const legs=all('.jr-leg'), shoes=all('.jr-shoe'), far=one('.jr-far'), near=one('.jr-near');
   const outfits=all('.jr-o').map(el=>({el,stages:el.dataset.o.split(' ').map(Number)}));
   const calm=matchMedia('(prefers-reduced-motion:reduce)');
   const last=steps.length-1, length=last+DWELL;
@@ -66,10 +66,11 @@
     const a=looks[stage], b=looks[next], swing=x/58;
     const lean=lerp(a.lean,b.lean,mix)+walk*3;
     const feet=[0,Math.PI].map((shift,k)=>{
-      const thigh=lerp(k?7:-7,27*Math.sin(swing+shift),walk);
-      const knee=walk*(6+44*Math.max(0,Math.cos(swing+shift)));
+      const rest=looks[mix>.5?next:stage].legs?.[k]||[k?7:-7,0]; // thigh and knee when not walking
+      const thigh=lerp(rest[0],27*Math.sin(swing+shift),walk);
+      const knee=lerp(rest[1],6+44*Math.max(0,Math.cos(swing+shift)),walk);
       const bend=reach(0,0,thigh,62);
-      return {bend,foot:reach(...bend,thigh-knee,62),tilt:walk*knee*.6};
+      return {bend,foot:reach(...bend,thigh-knee,62),tilt:walk*walk*knee*.6};
     });
     const hip=-Math.max(...feet.map(f=>f.foot[1]))-12;
     feet.forEach((f,k)=>{
@@ -106,7 +107,8 @@
     const enter=i?-150:0, leave=i===last?0:150;
     const x=travel>0?i*GAP+150+travel*(GAP-300)
       :i*GAP+(local<ARRIVE?enter*(1-local/ARRIVE):local>LEAVE?leave*(local-LEAVE)/(1-LEAVE):0);
-    const still=Math.min(i?smooth(ARRIVE-.06,ARRIVE+.05,local):1,i===last?1:1-smooth(LEAVE-.03,LEAVE+.06,local));
+    const sits=!!looks[i].legs; // sitting down and getting up take longer than stopping
+    const still=sits?smooth(ARRIVE-.02,ARRIVE+.09,local)*(1-smooth(LEAVE-.1,LEAVE+.01,local)):Math.min(i?smooth(ARRIVE-.06,ARRIVE+.05,local):1,i===last?1:1-smooth(LEAVE-.03,LEAVE+.06,local));
     const walk=travel>0?1:1-still;
     const eased=travel*.5+smooth(0,1,travel)*.5;
     const camera=(i+eased)*GAP, lift=(i+smooth(.2,.8,travel))*CLIMB;
@@ -124,7 +126,6 @@
       const p=k<i?1:k>i?0:local;
       parts[k].forEach(part=>part.el.classList.toggle('in',p>=part.at&&p<part.to));
     });
-    slide.classList.toggle('in',raw>1+DWELL*.2);
 
     // Ground, then the path: a solid line behind the person and dots ahead.
     ctx.clearRect(0,0,width,height);

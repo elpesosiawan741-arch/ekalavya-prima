@@ -42,8 +42,6 @@
 .jr-live .jr-pop.in,.jr-live .jr-bar.in{transform:none}
 /* While stacked, show the end state of each scene. */
 .jr:not(.jr-live) [data-to]{display:none}
-.jr-live .jr-slide{transform:translateY(-130px);transition:transform .5s cubic-bezier(.3,0,.2,1)}
-.jr-live .jr-slide.in{transform:none}
 
 .jr-live .jr-rail{display:flex;position:absolute;z-index:6;left:50%;bottom:16px;transform:translateX(-50%);align-items:center;padding:0 8px;border-radius:99px;background:#fff;box-shadow:0 4px 18px rgba(23,19,31,.16)}
 .jr-rail button,.jr-rail a{display:flex;align-items:center;gap:9px;min-height:46px;padding:0 13px;border:0;background:none;font:600 14px 'Inter',Arial,sans-serif;color:#5b5766;cursor:pointer;white-space:nowrap}
