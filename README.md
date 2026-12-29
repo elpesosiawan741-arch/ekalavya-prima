@@ -14,6 +14,8 @@ Website for **Ekalavya Prima** — people and organization solutions.
 
 The Home page opens with a scroll animation of one person going from beginner to expert. Its text and drawings are in `index.html`; `journey.css` and `journey.js` move it.
 
+The illustrations on every page are SVG files in `assets/scenes`, drawn by `node tools/scenes.js`.
+
 `thank-you.html` is shown after the form is sent. The old `/opportunities` and `/experience` addresses redirect in `vercel.json`.
 
 ## Contact form

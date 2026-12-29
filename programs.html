@@ -21,107 +21,143 @@
     </div>
   </header>
   <main>
-    <section class="page-hero">
+    <section class="page-top" style="--c:#9edbd3;--g:#5fb3a8">
       <div class="container">
-        <div class="eyebrow">Programs &amp; Careers</div>
-        <h1>Learn a skill. Start a career.</h1>
-        <p>Training programs for companies and professionals, and internship openings for candidates.</p>
-        <div class="hero-actions">
-          <a class="btn btn-primary" href="#programs">Training Programs</a>
-          <a class="btn btn-secondary" href="#careers">Internships &amp; Careers</a>
+        <div>
+          <h1>Learn a skill. Start a career.</h1>
+          <p>Training programs for companies and professionals, and internship openings for candidates.</p>
+          <div class="actions">
+            <a class="btn btn-primary" href="#programs">Training Programs</a>
+            <a class="btn btn-secondary" href="#careers">Internships &amp; Careers</a>
+          </div>
         </div>
+        <img src="assets/scenes/programs.svg" alt="" width="1240" height="430">
       </div>
     </section>
     <section class="section" id="programs">
       <div class="container">
         <div class="section-head">
-          <div><div class="eyebrow">For Companies &amp; Professionals</div><h2>Training Programs</h2></div>
-          <a class="text-link" href="solutions.html#training">About our training service →</a>
+          <h2>Training programs</h2>
+          <p>For companies and professionals. Ask us for the next schedule. <a class="text-link" href="solutions.html#training">About our training service</a></p>
         </div>
-        <div class="program-grid">
-          <div class="program-card">
+        <ul class="program-list">
+          <li id="msdm">
             <h3 lang="id">Sertifikasi MSDM (BNSP)</h3>
             <p>HR certification for Staff, Supervisor, and Manager level, with online training and an offline competency test.</p>
-            <a class="text-link" href="contact.html?topic=msdm">Ask about the next schedule →</a>
-          </div>
-          <div class="program-card">
+            <a class="btn btn-secondary" href="contact.html?topic=msdm">Ask for the next schedule</a>
+          </li>
+          <li id="interpretasi">
             <h3 lang="id">Interpretasi Hasil Pengujian Lingkungan</h3>
             <p>Training on interpreting environmental test results.</p>
-            <a class="text-link" href="contact.html?topic=interpretasi">Ask about the next schedule →</a>
-          </div>
-          <div class="program-card">
+            <a class="btn btn-secondary" href="contact.html?topic=interpretasi">Ask for the next schedule</a>
+          </li>
+          <li id="mining">
             <h3>Mining Maintenance Strategies</h3>
             <p>Training on maintenance strategies for mining.</p>
-            <a class="text-link" href="contact.html?topic=mining">Ask about the next schedule →</a>
-          </div>
-          <div class="program-card">
+            <a class="btn btn-secondary" href="contact.html?topic=mining">Ask for the next schedule</a>
+          </li>
+          <li id="sampling">
             <h3 lang="id">Standardisasi Teknik Sampling Lingkungan Mutakhir</h3>
             <p>Training on standardized, up-to-date environmental sampling techniques.</p>
-            <a class="text-link" href="contact.html?topic=sampling">Ask about the next schedule →</a>
-          </div>
-        </div>
+            <a class="btn btn-secondary" href="contact.html?topic=sampling">Ask for the next schedule</a>
+          </li>
+        </ul>
       </div>
     </section>
-    <section class="section section-soft" id="careers">
+    <section class="section careers" id="careers">
       <div class="container">
         <div class="section-head">
-          <div><div class="eyebrow">For Candidates</div><h2>Internships &amp; Careers</h2></div>
-          <a class="text-link" href="solutions.html#workforce">About our placement service →</a>
+          <h2>Internships abroad</h2>
+          <p>For candidates. The details below come from each poster and can change, so confirm them with us before you apply. <a class="text-link" href="solutions.html#workforce">About our placement service</a></p>
         </div>
-        <div class="opening-grid">
-          <div class="opening-card">
-            <button class="opening-poster" type="button" data-lightbox aria-label="Enlarge poster: Housekeeping Internship, United Arab Emirates"><img src="assets/opportunity-uae-housekeeping.jpg" alt="Housekeeping Internship in United Arab Emirates" loading="lazy"></button>
-            <h3>Housekeeping Internship</h3>
-            <p>United Arab Emirates</p>
-            <a class="text-link" href="contact.html?topic=uae">Ask about this opening →</a>
-          </div>
-          <div class="opening-card">
-            <button class="opening-poster" type="button" data-lightbox aria-label="Enlarge poster: Hospitality Internship, Taiwan"><img src="assets/opportunity-taiwan.jpeg" alt="Hospitality Internship in Taiwan" loading="lazy"></button>
-            <h3>Hospitality Internship</h3>
-            <p>Taiwan</p>
-            <a class="text-link" href="contact.html?topic=taiwan">Ask about this opening →</a>
-          </div>
-          <div class="opening-card">
-            <button class="opening-poster" type="button" data-lightbox aria-label="Enlarge poster: Hospitality &amp; Culinary Internship, Thailand"><img src="assets/opportunity-thailand.jpeg" alt="Hospitality &amp; Culinary Internship in Thailand" loading="lazy"></button>
-            <h3>Hospitality &amp; Culinary Internship</h3>
-            <p>Thailand</p>
-            <a class="text-link" href="contact.html?topic=thailand">Ask about this opening →</a>
-          </div>
-          <div class="opening-card">
-            <button class="opening-poster" type="button" data-lightbox aria-label="Enlarge poster: Hospitality Internship, Phu Quoc, Vietnam"><img src="assets/opportunity-phu-quoc.jpeg" alt="Hospitality Internship in Phu Quoc, Vietnam" loading="lazy"></button>
-            <h3>Hospitality Internship</h3>
-            <p>Phu Quoc, Vietnam</p>
-            <a class="text-link" href="contact.html?topic=phu-quoc">Ask about this opening →</a>
-          </div>
+        <div class="openings">
+          <article class="opening" id="uae">
+            <img src="assets/scenes/uae.svg" alt="" width="480" height="300" loading="lazy">
+            <div>
+              <h3>United Arab Emirates</h3>
+              <p>Housekeeping Internship</p>
+              <dl>
+                <div><dt>Length</dt><dd>9 months to 1 year</dd></div>
+                <div><dt>Monthly allowance</dt><dd>AED 800–1,500</dd></div>
+                <div><dt>Age</dt><dd>19 and above</dd></div>
+                <div><dt>Programme fee</dt><dd>USD 600–1,000</dd></div>
+              </dl>
+              <div class="actions">
+                <a class="btn btn-primary" href="contact.html?topic=uae">Ask about this opening</a>
+                <button class="text-link" type="button" data-lightbox="assets/opportunity-uae-housekeeping.jpg" data-alt="Housekeeping Internship in United Arab Emirates">View poster</button>
+              </div>
+            </div>
+          </article>
+          <article class="opening" id="taiwan">
+            <img src="assets/scenes/taiwan.svg" alt="" width="480" height="300" loading="lazy">
+            <div>
+              <h3>Taiwan</h3>
+              <p>Hospitality Internship</p>
+              <dl>
+                <div><dt>Length</dt><dd>6 months to 1 year</dd></div>
+                <div><dt>Monthly allowance</dt><dd>USD 700</dd></div>
+                <div><dt>Age</dt><dd>18–21</dd></div>
+                <div><dt>Housing</dt><dd>Self-paid, with help to arrange it</dd></div>
+              </dl>
+              <div class="actions">
+                <a class="btn btn-primary" href="contact.html?topic=taiwan">Ask about this opening</a>
+                <button class="text-link" type="button" data-lightbox="assets/opportunity-taiwan.jpeg" data-alt="Hospitality Internship in Taiwan">View poster</button>
+              </div>
+            </div>
+          </article>
+          <article class="opening" id="thailand">
+            <img src="assets/scenes/thailand.svg" alt="" width="480" height="300" loading="lazy">
+            <div>
+              <h3>Thailand</h3>
+              <p>Hospitality &amp; Culinary Internship</p>
+              <dl>
+                <div><dt>Visa</dt><dd>6 months</dd></div>
+                <div><dt>Monthly salary</dt><dd>Up to USD 350</dd></div>
+                <div><dt>Age</dt><dd>18 and above</dd></div>
+                <div><dt>Total fees</dt><dd>USD 950</dd></div>
+              </dl>
+              <div class="actions">
+                <a class="btn btn-primary" href="contact.html?topic=thailand">Ask about this opening</a>
+                <button class="text-link" type="button" data-lightbox="assets/opportunity-thailand.jpeg" data-alt="Hospitality &amp; Culinary Internship in Thailand">View poster</button>
+              </div>
+            </div>
+          </article>
+          <article class="opening" id="phu-quoc">
+            <img src="assets/scenes/phu-quoc.svg" alt="" width="480" height="300" loading="lazy">
+            <div>
+              <h3>Phu Quoc, Vietnam</h3>
+              <p>Hospitality Internship</p>
+              <dl>
+                <div><dt>Roles</dt><dd>Front desk, concierge, waiter, housekeeping, cook, and more</dd></div>
+                <div><dt>Included</dt><dd>Accommodation, daily meals, visa support, airport pick-up</dd></div>
+              </dl>
+              <div class="actions">
+                <a class="btn btn-primary" href="contact.html?topic=phu-quoc">Ask about this opening</a>
+                <button class="text-link" type="button" data-lightbox="assets/opportunity-phu-quoc.jpeg" data-alt="Hospitality Internship in Phu Quoc, Vietnam">View poster</button>
+              </div>
+            </div>
+          </article>
         </div>
       </div>
     </section>
   </main>
   <footer class="footer">
     <div class="container">
-      <div class="footer-grid">
-        <div class="footer-brand">
-          <img src="assets/ekalavya-logo.png" alt="Ekalavya Prima">
-          <p>Building People. Strengthening Organizations.</p>
-        </div>
-        <div>
-          <h4>Navigation</h4>
-          <div class="footer-links">
-            <a href="solutions.html">Solutions</a>
-            <a href="programs.html">Programs &amp; Careers</a>
-            <a href="about.html">About</a>
-            <a href="contact.html">Contact</a>
-          </div>
-        </div>
-        <div>
-          <h4>Contact</h4>
-          <div class="footer-contact">
-            <a href="mailto:hugo.saptosadewo@ekalavyaprima.com"><strong>hugo.saptosadewo@ekalavyaprima.com</strong></a><br><br>
-            PT Ekalavya Prima<br>Jl. Utan Kayu Raya No.66A, RT.13, Utan Kayu Utara, Kec. Matraman, Kota Jakarta Timur, DKI Jakarta 13120
-          </div>
-        </div>
+      <div class="footer-brand">
+        <img src="assets/ekalavya-logo.png" alt="Ekalavya Prima">
+        <p>Building People. Strengthening Organizations.</p>
       </div>
-      <div class="footer-bottom">© 2026 PT Ekalavya Prima. All Rights Reserved.</div>
+      <nav class="footer-links" aria-label="Footer">
+        <a href="solutions.html">Solutions</a>
+        <a href="programs.html">Programs &amp; Careers</a>
+        <a href="about.html">About</a>
+        <a href="contact.html">Contact</a>
+      </nav>
+      <address>
+        <a href="mailto:hugo.saptosadewo@ekalavyaprima.com">hugo.saptosadewo@ekalavyaprima.com</a>
+        Jl. Utan Kayu Raya No.66A, RT.13, Utan Kayu Utara, Kec. Matraman, Kota Jakarta Timur, DKI Jakarta 13120
+      </address>
+      <p class="footer-bottom">© 2026 PT Ekalavya Prima. All Rights Reserved.</p>
     </div>
   </footer>
   <div class="lightbox"><button class="lightbox-close" aria-label="Close">×</button><img src="" alt=""></div>

@@ -7,13 +7,27 @@ navToggle?.addEventListener('click',()=>{
 
 document.querySelectorAll('[data-lightbox]').forEach(el=>{
   el.addEventListener('click',()=>{
-    const img = el.querySelector('img');
-    const box = document.querySelector('.lightbox');
-    box.querySelector('img').src = img.src;
-    box.querySelector('img').alt = img.alt || '';
+    const box=document.querySelector('.lightbox');
+    const img=box.querySelector('img');
+    img.src=el.dataset.lightbox;
+    img.alt=el.dataset.alt||'';
     box.classList.add('open');
+    box.querySelector('.lightbox-close').focus();
   });
 });
+
+// Solutions: mark the floor on screen in the service menu.
+const floorLinks=document.querySelectorAll('.jump-nav a');
+if(floorLinks.length){
+  const seen=new IntersectionObserver(entries=>entries.forEach(e=>{
+    if(!e.isIntersecting) return;
+    floorLinks.forEach(a=>{
+      if(a.hash==='#'+e.target.id) a.setAttribute('aria-current','true');
+      else a.removeAttribute('aria-current');
+    });
+  }),{rootMargin:'-45% 0px -54% 0px'});
+  document.querySelectorAll('.floor').forEach(f=>seen.observe(f));
+}
 const closeLightbox=()=>document.querySelector('.lightbox')?.classList.remove('open');
 document.querySelector('.lightbox-close')?.addEventListener('click',closeLightbox);
 document.querySelector('.lightbox')?.addEventListener('click',e=>{if(e.target.classList.contains('lightbox')) closeLightbox()});
