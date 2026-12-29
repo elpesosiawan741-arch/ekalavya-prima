@@ -1,3 +1,10 @@
+const navToggle=document.querySelector('.nav-toggle');
+const navLinks=document.querySelector('.nav-links');
+navToggle?.addEventListener('click',()=>{
+  const open=navLinks.classList.toggle('open');
+  navToggle.setAttribute('aria-expanded',String(open));
+});
+
 document.querySelectorAll('[data-lightbox]').forEach(el=>{
   el.addEventListener('click',()=>{
     const img = el.querySelector('img');
@@ -17,7 +24,27 @@ const status=document.querySelector('.form-status');
 if(new URLSearchParams(window.location.search).get('submitted')==='1'&&status){
   status.textContent='Your message was sent successfully. We will get back to you soon.';
 }
+// Links such as contact.html?topic=training start the message for the visitor.
+const topics={
+  consulting:'HR & Organization Consulting',
+  training:'Training & People Development',
+  talent:'Talent & Competency Solutions',
+  workforce:'Workforce Development & Placement',
+  msdm:'the next schedule for Sertifikasi MSDM (BNSP)',
+  interpretasi:'the next schedule for Interpretasi Hasil Pengujian Lingkungan',
+  mining:'the next schedule for Mining Maintenance Strategies',
+  sampling:'the next schedule for Standardisasi Teknik Sampling Lingkungan Mutakhir',
+  uae:'the Housekeeping Internship in the United Arab Emirates',
+  taiwan:'the Hospitality Internship in Taiwan',
+  thailand:'the Hospitality & Culinary Internship in Thailand',
+  'phu-quoc':'the Hospitality Internship in Phu Quoc'
+};
 if(form){
+  const topic=new URLSearchParams(window.location.search).get('topic');
+  const message=form.querySelector('[name="Message"]');
+  if(topic&&Object.hasOwn(topics,topic)&&message&&!message.value){
+    message.value=`I would like to ask about ${topics[topic]}.\n\n`;
+  }
   form.addEventListener('submit',async(e)=>{
     e.preventDefault();
     const submit=form.querySelector('button[type="submit"]');
